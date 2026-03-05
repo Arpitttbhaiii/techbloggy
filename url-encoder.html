@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online URL encoder and decoder. Encode or decode URLs and URI strings instantly.">
+    <meta name="keywords" content="url encoder, url decoder, uri encoder, encode url, decode url">
+    <link rel="canonical" href="https://techbloggy.com/tools/url-encoder.html">
+    <title>URL Encoder/Decoder - Encode and Decode URLs Online | TechBloggy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="tool-container">
+                <div class="tool-header">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> / <a href="../tools.html">Tools</a> / URL Encoder/Decoder
+                    </div>
+                    <h1>URL Encoder/Decoder</h1>
+                    <p>Encode or decode URL strings</p>
+                </div>
+
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="url-input">Enter URL or Text</label>
+                        <textarea id="url-input" placeholder="Enter URL or text to encode/decode..."></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn" onclick="encodeURL()">Encode</button>
+                        <button class="btn" onclick="decodeURL()">Decode</button>
+                        <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                        <button class="btn btn-secondary" onclick="copyOutput()">Copy Output</button>
+                    </div>
+
+                    <div id="message" style="margin-top: 16px;"></div>
+
+                    <div class="result-container" style="margin-top: 24px;">
+                        <h3>Output</h3>
+                        <div class="result-output" id="url-output" style="min-height: 150px;">Result will appear here...</div>
+                    </div>
+
+                    <div style="margin-top: 24px; padding: 16px; background: var(--bg-secondary); border-radius: 8px;">
+                        <h4 style="margin-bottom: 12px;">About URL Encoding</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem;">
+                            URL encoding converts characters into a format that can be transmitted over the Internet.
+                            Special characters are replaced with a percent sign (%) followed by hexadecimal digits.
+                        </p>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 8px;">
+                            Example: "Hello World!" becomes "Hello%20World%21"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "URL Encoder/Decoder",
+        "description": "Encode or decode URL strings",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function showMessage(text, type = 'success') {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="alert alert-${type}">${text}</div>`;
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        function encodeURL() {
+            const input = document.getElementById('url-input').value;
+            const output = document.getElementById('url-output');
+
+            if (!input.trim()) {
+                showMessage('Please enter some text to encode', 'error');
+                return;
+            }
+
+            try {
+                const encoded = encodeURIComponent(input);
+                output.textContent = encoded;
+                showMessage('URL encoded successfully!', 'success');
+            } catch (error) {
+                showMessage('Error encoding URL', 'error');
+            }
+        }
+
+        function decodeURL() {
+            const input = document.getElementById('url-input').value;
+            const output = document.getElementById('url-output');
+
+            if (!input.trim()) {
+                showMessage('Please enter some text to decode', 'error');
+                return;
+            }
+
+            try {
+                const decoded = decodeURIComponent(input);
+                output.textContent = decoded;
+                showMessage('URL decoded successfully!', 'success');
+            } catch (error) {
+                showMessage('Error decoding URL - invalid format', 'error');
+            }
+        }
+
+        function clearAll() {
+            document.getElementById('url-input').value = '';
+            document.getElementById('url-output').textContent = 'Result will appear here...';
+            document.getElementById('message').innerHTML = '';
+        }
+
+        function copyOutput() {
+            const output = document.getElementById('url-output').textContent;
+
+            if (output === 'Result will appear here...') {
+                showMessage('Nothing to copy', 'error');
+                return;
+            }
+
+            navigator.clipboard.writeText(output).then(() => {
+                showMessage('Copied to clipboard!', 'success');
+            }).catch(err => {
+                showMessage('Failed to copy', 'error');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techbloggy.com/sitemap.xml
+
+# Disallow search results page from indexing
+User-agent: *
+Disallow: /search.html
+
+# Allow all tools and calculators
+User-agent: *
+Allow: /tools/
+Allow: /calculators/
+Allow: /blog/
+
+# Crawl-delay for politeness
+Crawl-delay: 1

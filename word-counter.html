@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online word counter tool. Count words, characters, sentences, and paragraphs instantly.">
+    <meta name="keywords" content="word counter, character counter, text analysis, word count tool">
+    <link rel="canonical" href="https://techbloggy.com/tools/word-counter.html">
+    <title>Word Counter - Count Words and Characters Online | TechBloggy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="tool-container">
+                <div class="tool-header">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> / <a href="../tools.html">Tools</a> / Word Counter
+                    </div>
+                    <h1>Word Counter</h1>
+                    <p>Count words, characters, sentences, and paragraphs</p>
+                </div>
+
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="text-input">Enter or paste your text</label>
+                        <textarea id="text-input" placeholder="Start typing or paste your text here..." oninput="countWords()"></textarea>
+                    </div>
+
+                    <div class="result-container">
+                        <h3>Statistics</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 16px;">
+                            <div style="padding: 16px; background: white; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 2rem; font-weight: 600; color: var(--primary-color);" id="word-count">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">Words</div>
+                            </div>
+                            <div style="padding: 16px; background: white; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 2rem; font-weight: 600; color: var(--primary-color);" id="char-count">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">Characters</div>
+                            </div>
+                            <div style="padding: 16px; background: white; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 2rem; font-weight: 600; color: var(--primary-color);" id="sentence-count">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">Sentences</div>
+                            </div>
+                            <div style="padding: 16px; background: white; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 2rem; font-weight: 600; color: var(--primary-color);" id="para-count">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">Paragraphs</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 24px; padding: 16px; background: white; border-radius: 8px;">
+                            <h4 style="margin-bottom: 12px;">Reading Time</h4>
+                            <p><strong id="reading-time">0 seconds</strong></p>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 8px;">Based on average reading speed of 200 words per minute</p>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="clearText()">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Word Counter",
+        "description": "Count words, characters, sentences, and paragraphs",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function countWords() {
+            const text = document.getElementById('text-input').value;
+
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            const characters = text.length;
+            const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0);
+            const paragraphs = text.split(/\n\n+/).filter(para => para.trim().length > 0);
+
+            document.getElementById('word-count').textContent = words.length;
+            document.getElementById('char-count').textContent = characters;
+            document.getElementById('sentence-count').textContent = sentences.length;
+            document.getElementById('para-count').textContent = paragraphs.length;
+
+            const readingTimeMinutes = words.length / 200;
+            let readingTimeText;
+
+            if (readingTimeMinutes < 1) {
+                const seconds = Math.ceil(readingTimeMinutes * 60);
+                readingTimeText = `${seconds} second${seconds !== 1 ? 's' : ''}`;
+            } else {
+                const minutes = Math.ceil(readingTimeMinutes);
+                readingTimeText = `${minutes} minute${minutes !== 1 ? 's' : ''}`;
+            }
+
+            document.getElementById('reading-time').textContent = readingTimeText;
+        }
+
+        function clearText() {
+            document.getElementById('text-input').value = '';
+            countWords();
+        }
+    </script>
+</body>
+</html>

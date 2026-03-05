@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech blog with tutorials, guides, and articles about online tools, web development, and technology.">
+    <meta name="keywords" content="tech blog, tutorials, guides, web development, technology">
+    <meta property="og:title" content="Blog - TechBloggy">
+    <meta property="og:description" content="Read latest tech articles, tutorials and guides.">
+    <link rel="canonical" href="https://techbloggy.com/blog.html">
+    <title>Blog - TechBloggy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/tools.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Tech Blog</h1>
+                <p>Tutorials, guides, and insights about technology</p>
+            </div>
+        </section>
+
+        <section class="blog-section">
+            <div class="container">
+                <div class="filter-bar">
+                    <input type="text" id="blog-search" placeholder="Search articles..." aria-label="Search articles">
+                    <select id="category-filter" aria-label="Filter by category">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div id="blog-grid" class="grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "TechBloggy Blog",
+        "description": "Tech blog with tutorials and guides"
+    }
+    </script>
+
+    <script src="js/blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate percentages, percentage increase, decrease, and more with our free online percentage calculator.">
+    <meta name="keywords" content="percentage calculator, calculate percentage, percent, increase, decrease">
+    <link rel="canonical" href="https://techbloggy.com/calculators/percentage-calculator.html">
+    <title>Percentage Calculator - Calculate Percentages Online | TechBloggy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="tool-container">
+                <div class="tool-header">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> / <a href="../calculators.html">Calculators</a> / Percentage Calculator
+                    </div>
+                    <h1>Percentage Calculator</h1>
+                    <p>Calculate percentages, increase, and decrease</p>
+                </div>
+
+                <div class="tool-content">
+                    <h3>What is <input type="number" id="percent" style="width: 100px; display: inline-block;" placeholder="10">% of <input type="number" id="number" style="width: 100px; display: inline-block;" placeholder="100">?</h3>
+                    <button class="btn" onclick="calculatePercentOf()" style="margin-top: 16px;">Calculate</button>
+                    <div id="result1" style="display: none; margin-top: 16px;">
+                        <div class="alert alert-success">
+                            <strong>Result:</strong> <span id="result1-value"></span>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 32px 0; border: none; border-top: 1px solid var(--border-color);">
+
+                    <h3><input type="number" id="num1" style="width: 100px; display: inline-block;" placeholder="50"> is what % of <input type="number" id="num2" style="width: 100px; display: inline-block;" placeholder="200">?</h3>
+                    <button class="btn" onclick="calculateWhatPercent()" style="margin-top: 16px;">Calculate</button>
+                    <div id="result2" style="display: none; margin-top: 16px;">
+                        <div class="alert alert-success">
+                            <strong>Result:</strong> <span id="result2-value"></span>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 32px 0; border: none; border-top: 1px solid var(--border-color);">
+
+                    <h3>Percentage Change</h3>
+                    <div class="form-group">
+                        <label for="original">Original Value</label>
+                        <input type="number" id="original" placeholder="Enter original value">
+                    </div>
+                    <div class="form-group">
+                        <label for="new">New Value</label>
+                        <input type="number" id="new" placeholder="Enter new value">
+                    </div>
+                    <button class="btn" onclick="calculatePercentChange()">Calculate Change</button>
+                    <div id="result3" style="display: none; margin-top: 16px;">
+                        <div class="alert alert-info">
+                            <strong>Percentage Change:</strong> <span id="result3-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Percentage Calculator",
+        "description": "Calculate percentages, increase, and decrease",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculatePercentOf() {
+            const percent = parseFloat(document.getElementById('percent').value);
+            const number = parseFloat(document.getElementById('number').value);
+
+            if (isNaN(percent) || isNaN(number)) {
+                alert('Please enter valid numbers');
+                return;
+            }
+
+            const result = (percent / 100) * number;
+            document.getElementById('result1-value').textContent = result.toFixed(2);
+            document.getElementById('result1').style.display = 'block';
+        }
+
+        function calculateWhatPercent() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+
+            if (isNaN(num1) || isNaN(num2) || num2 === 0) {
+                alert('Please enter valid numbers');
+                return;
+            }
+
+            const result = (num1 / num2) * 100;
+            document.getElementById('result2-value').textContent = result.toFixed(2) + '%';
+            document.getElementById('result2').style.display = 'block';
+        }
+
+        function calculatePercentChange() {
+            const original = parseFloat(document.getElementById('original').value);
+            const newValue = parseFloat(document.getElementById('new').value);
+
+            if (isNaN(original) || isNaN(newValue) || original === 0) {
+                alert('Please enter valid numbers');
+                return;
+            }
+
+            const change = ((newValue - original) / original) * 100;
+            const changeText = change > 0 ? `+${change.toFixed(2)}% (increase)` : `${change.toFixed(2)}% (decrease)`;
+
+            document.getElementById('result3-value').textContent = changeText;
+            document.getElementById('result3').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

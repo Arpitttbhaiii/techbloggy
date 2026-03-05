@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online JSON formatter and validator. Format, beautify, and validate JSON data instantly.">
+    <meta name="keywords" content="json formatter, json beautify, json validator, format json online">
+    <link rel="canonical" href="https://techbloggy.com/tools/json-formatter.html">
+    <title>JSON Formatter - Beautify and Validate JSON Online | TechBloggy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="tool-container">
+                <div class="tool-header">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> / <a href="../tools.html">Tools</a> / JSON Formatter
+                    </div>
+                    <h1>JSON Formatter</h1>
+                    <p>Format, beautify, and validate JSON data</p>
+                </div>
+
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="json-input">Enter JSON</label>
+                        <textarea id="json-input" placeholder='{"name": "John", "age": 30}'></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn" onclick="formatJSON()">Format JSON</button>
+                        <button class="btn" onclick="minifyJSON()">Minify JSON</button>
+                        <button class="btn btn-secondary" onclick="validateJSON()">Validate</button>
+                        <button class="btn btn-secondary" onclick="clearJSON()">Clear</button>
+                        <button class="btn btn-secondary" onclick="copyJSON()">Copy Output</button>
+                    </div>
+
+                    <div id="message" style="margin-top: 16px;"></div>
+
+                    <div class="result-container" style="margin-top: 24px;">
+                        <h3>Output</h3>
+                        <div class="result-output" id="json-output" style="min-height: 200px;">Formatted JSON will appear here...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "JSON Formatter",
+        "description": "Format, beautify, and validate JSON data",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function showMessage(text, type = 'success') {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="alert alert-${type}">${text}</div>`;
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        function formatJSON() {
+            const input = document.getElementById('json-input').value.trim();
+            const output = document.getElementById('json-output');
+
+            if (!input) {
+                showMessage('Please enter some JSON data', 'error');
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(input);
+                const formatted = JSON.stringify(parsed, null, 2);
+                output.textContent = formatted;
+                showMessage('JSON formatted successfully!', 'success');
+            } catch (error) {
+                showMessage(`Invalid JSON: ${error.message}`, 'error');
+                output.textContent = 'Error: Invalid JSON';
+            }
+        }
+
+        function minifyJSON() {
+            const input = document.getElementById('json-input').value.trim();
+            const output = document.getElementById('json-output');
+
+            if (!input) {
+                showMessage('Please enter some JSON data', 'error');
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(input);
+                const minified = JSON.stringify(parsed);
+                output.textContent = minified;
+                showMessage('JSON minified successfully!', 'success');
+            } catch (error) {
+                showMessage(`Invalid JSON: ${error.message}`, 'error');
+                output.textContent = 'Error: Invalid JSON';
+            }
+        }
+
+        function validateJSON() {
+            const input = document.getElementById('json-input').value.trim();
+
+            if (!input) {
+                showMessage('Please enter some JSON data', 'error');
+                return;
+            }
+
+            try {
+                JSON.parse(input);
+                showMessage('Valid JSON!', 'success');
+            } catch (error) {
+                showMessage(`Invalid JSON: ${error.message}`, 'error');
+            }
+        }
+
+        function clearJSON() {
+            document.getElementById('json-input').value = '';
+            document.getElementById('json-output').textContent = 'Formatted JSON will appear here...';
+            document.getElementById('message').innerHTML = '';
+        }
+
+        function copyJSON() {
+            const output = document.getElementById('json-output').textContent;
+
+            if (output === 'Formatted JSON will appear here...' || output === 'Error: Invalid JSON') {
+                showMessage('Nothing to copy', 'error');
+                return;
+            }
+
+            navigator.clipboard.writeText(output).then(() => {
+                showMessage('Copied to clipboard!', 'success');
+            }).catch(err => {
+                showMessage('Failed to copy', 'error');
+            });
+        }
+    </script>
+</body>
+</html>

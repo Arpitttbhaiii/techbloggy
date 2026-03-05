@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse all free online tools - JSON formatter, password generator, word counter, URL encoder, and more useful web utilities.">
+    <meta name="keywords" content="online tools, web tools, JSON formatter, password generator, utilities">
+    <meta property="og:title" content="All Tools - TechBloggy">
+    <meta property="og:description" content="Browse all free online tools and utilities.">
+    <link rel="canonical" href="https://techbloggy.com/tools.html">
+    <title>All Tools - TechBloggy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/tools.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>All Tools</h1>
+                <p>Browse our collection of free online tools</p>
+            </div>
+        </section>
+
+        <section class="tools-section">
+            <div class="container">
+                <div class="filter-bar">
+                    <input type="text" id="tool-search" placeholder="Search tools..." aria-label="Search tools">
+                    <select id="category-filter" aria-label="Filter by category">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div id="tools-grid" class="grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Online Tools",
+        "description": "Collection of free online tools and utilities"
+    }
+    </script>
+
+    <script src="js/tools.js"></script>
+</body>
+</html>
